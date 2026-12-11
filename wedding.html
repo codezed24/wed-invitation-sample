@@ -1,0 +1,902 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Alexandra & Benjamin | Wedding Invitation</title>
+
+<style>
+
+/* =========================
+   GENERAL SETTINGS
+========================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f5efe7;
+    color: #30251e;
+}
+
+a {
+    text-decoration: none;
+}
+
+/* =========================
+   ENVELOPE OPENING SCREEN
+========================= */
+
+.envelope-screen {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+
+    background: radial-gradient(
+        circle,
+        #514033,
+        #211914 85%
+    );
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+
+    transition: opacity 1s ease, visibility 1s ease;
+}
+
+.envelope-screen.hide {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+.envelope-container {
+    width: 90%;
+    max-width: 500px;
+}
+
+.envelope-subtitle {
+    color: #d4b47b;
+    letter-spacing: 4px;
+    font-size: 12px;
+    margin-bottom: 50px;
+}
+
+/* ENVELOPE */
+
+.envelope {
+    position: relative;
+    width: 320px;
+    height: 210px;
+    margin: auto;
+    perspective: 1000px;
+}
+
+.envelope-back {
+    position: absolute;
+    inset: 0;
+    background: #d8c1a0;
+    border-radius: 5px;
+}
+
+.letter {
+    position: absolute;
+    width: 90%;
+    height: 180px;
+    left: 5%;
+    top: 10px;
+
+    background: #f8f0e4;
+    color: #493527;
+
+    padding: 20px 5px;
+    z-index: 2;
+
+    transition: transform 1.3s ease;
+}
+
+.letter p {
+    font-size: 8px;
+    letter-spacing: 2px;
+}
+
+.letter h2 {
+    font-family: Georgia, serif;
+    font-size: 27px;
+    margin: 8px 0;
+}
+
+.letter span {
+    color: #a98753;
+    font-family: Georgia, serif;
+    font-style: italic;
+    font-size: 20px;
+}
+
+.letter .letter-date {
+    margin-top: 10px;
+    color: #98764d;
+}
+
+/* ENVELOPE FRONT */
+
+.envelope-front {
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+
+    background: #75543d;
+
+    clip-path: polygon(
+        0 0,
+        50% 60%,
+        100% 0,
+        100% 100%,
+        0 100%
+    );
+}
+
+/* ENVELOPE FLAP */
+
+.envelope-flap {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+
+    background: #947253;
+
+    clip-path: polygon(
+        0 0,
+        100% 0,
+        50% 60%
+    );
+
+    transform-origin: top;
+    transition: transform 1s ease;
+    z-index: 5;
+}
+
+/* WAX SEAL */
+
+.wax-seal {
+    position: absolute;
+    top: 95px;
+    left: 50%;
+    transform: translateX(-50%);
+
+    width: 48px;
+    height: 48px;
+
+    background: #b99a6b;
+    border: 3px solid #d9bd8e;
+    border-radius: 50%;
+
+    color: #493323;
+    font-family: Georgia, serif;
+    font-size: 13px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    z-index: 6;
+    transition: opacity .4s ease;
+}
+
+/* ENVELOPE ANIMATION */
+
+.envelope-screen.opening .envelope-flap {
+    transform: rotateX(180deg);
+    z-index: 1;
+}
+
+.envelope-screen.opening .wax-seal {
+    opacity: 0;
+}
+
+.envelope-screen.opening .letter {
+    transform: translateY(-130px);
+    transition-delay: .4s;
+}
+
+/* OPEN INVITATION BUTTON */
+
+.open-button {
+    margin-top: 65px;
+    padding: 16px 35px;
+
+    background: transparent;
+    border: 1px solid #c5a36a;
+
+    color: #e7d4b4;
+    font-size: 12px;
+    letter-spacing: 3px;
+
+    cursor: pointer;
+    transition: .3s;
+}
+
+.open-button:hover {
+    background: #c5a36a;
+    color: #211914;
+}
+
+.envelope-note {
+    color: #b99a6b;
+    font-size: 9px;
+    letter-spacing: 3px;
+    margin-top: 25px;
+}
+
+/* =========================
+   HERO SECTION
+========================= */
+
+.hero {
+    min-height: 100vh;
+
+    background:
+        linear-gradient(
+            rgba(0,0,0,.65),
+            rgba(0,0,0,.75)
+        ),
+        url("https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1800&q=85");
+
+    background-size: cover;
+    background-position: center;
+
+    color: white;
+    text-align: center;
+}
+
+/* NAVIGATION */
+
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    padding: 25px 8%;
+    border-bottom: 1px solid #80694d;
+}
+
+.logo {
+    font-size: 30px;
+    color: #c5a36a;
+    font-family: Georgia, serif;
+}
+
+.nav-links a {
+    color: white;
+    text-decoration: none;
+
+    margin-left: 25px;
+    font-size: 13px;
+    letter-spacing: 2px;
+
+    transition: .3s;
+}
+
+.nav-links a:hover {
+    color: #c5a36a;
+}
+
+/* HERO CONTENT */
+
+.hero-content {
+    padding: 150px 20px;
+}
+
+.subtitle {
+    color: #b99a6b;
+    letter-spacing: 4px;
+    font-size: 13px;
+}
+
+h1 {
+    font-family: Georgia, serif;
+    font-size: 65px;
+    font-weight: normal;
+    margin: 25px 0;
+}
+
+h1 span {
+    color: #c5a36a;
+    font-style: italic;
+}
+
+.invitation {
+    letter-spacing: 3px;
+    font-size: 13px;
+}
+
+.line {
+    color: #c5a36a;
+    margin: 30px;
+}
+
+.hero-content h3 {
+    color: #c5a36a;
+    letter-spacing: 4px;
+    margin-bottom: 15px;
+}
+
+/* BUTTONS */
+
+.btn {
+    display: inline-block;
+    padding: 15px 30px;
+    margin-top: 30px;
+
+    border: 1px solid #c5a36a;
+    color: white;
+
+    text-decoration: none;
+    letter-spacing: 2px;
+    font-size: 12px;
+
+    transition: .3s;
+}
+
+.btn:hover {
+    background: #c5a36a;
+    color: #171411;
+}
+
+.dark-btn {
+    background: #30251e;
+    color: white;
+}
+
+/* =========================
+   OUR STORY
+========================= */
+
+.story {
+    text-align: center;
+    padding: 100px 10%;
+    background: #f5efe7;
+}
+
+h2 {
+    font-family: Georgia, serif;
+    font-size: 42px;
+    font-weight: normal;
+    margin: 20px 0;
+}
+
+.story p:not(.subtitle) {
+    max-width: 650px;
+    margin: auto;
+    line-height: 2;
+    color: #76695d;
+}
+
+.signature {
+    color: #b99a6b;
+    font-family: Georgia, serif;
+    font-size: 40px;
+    margin-top: 30px;
+}
+
+/* =========================
+   WEDDING DETAILS
+========================= */
+
+.details {
+    text-align: center;
+    padding: 100px 8%;
+    background: #e9dfd2;
+}
+
+.cards {
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+    margin: 50px 0;
+    flex-wrap: wrap;
+}
+
+.card {
+    border: 1px solid #bba88e;
+    padding: 40px 25px;
+    width: 280px;
+    min-height: 190px;
+    background: #f5efe7;
+}
+
+.card h3 {
+    color: #a58659;
+    letter-spacing: 3px;
+    margin-bottom: 20px;
+}
+
+.card p {
+    margin: 12px 0;
+    font-size: 14px;
+}
+
+/* =========================
+   BIBLE VERSE
+========================= */
+
+.quote {
+    background: #30251e;
+    color: white;
+    text-align: center;
+    padding: 90px 10%;
+}
+
+.quote h2 {
+    color: #c5a36a;
+    font-size: 75px;
+}
+
+.quote p {
+    font-family: Georgia, serif;
+    font-style: italic;
+    font-size: 27px;
+    line-height: 1.5;
+    max-width: 700px;
+    margin: auto;
+}
+
+.quote h4 {
+    color: #c5a36a;
+    margin-top: 25px;
+    letter-spacing: 3px;
+}
+
+/* =========================
+   RSVP SECTION
+========================= */
+
+.rsvp {
+    text-align: center;
+    padding: 100px 10%;
+    background: #f5efe7;
+}
+
+.rsvp p:not(.subtitle) {
+    line-height: 2;
+    color: #76695d;
+}
+
+.rsvp-btn {
+    background: #b99a6b;
+    color: #171411;
+}
+
+.rsvp-btn:hover {
+    background: #30251e;
+    color: white;
+}
+
+.rsvp h4 {
+    font-size: 11px;
+    letter-spacing: 2px;
+    margin-top: 25px;
+    color: #8a7865;
+}
+
+/* =========================
+   FOOTER
+========================= */
+
+footer {
+    text-align: center;
+    background: #171411;
+    color: white;
+    padding: 50px 20px;
+}
+
+footer h2 {
+    color: #c5a36a;
+}
+
+footer p {
+    font-size: 12px;
+    letter-spacing: 2px;
+    margin: 15px 0;
+}
+
+/* =========================
+   MOBILE RESPONSIVE
+========================= */
+
+@media (max-width: 700px) {
+
+    nav {
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    .nav-links {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 15px;
+    }
+
+    .nav-links a {
+        margin: 0;
+        font-size: 10px;
+    }
+
+    h1 {
+        font-size: 42px;
+    }
+
+    .hero-content {
+        padding: 120px 15px;
+    }
+
+    h2 {
+        font-size: 32px;
+    }
+
+    .cards {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .card {
+        width: 100%;
+        max-width: 350px;
+    }
+
+    .quote p {
+        font-size: 21px;
+    }
+}
+
+@media (max-width: 500px) {
+
+    .envelope {
+        width: 280px;
+        height: 185px;
+    }
+
+    .letter {
+        height: 160px;
+    }
+
+    .wax-seal {
+        top: 82px;
+    }
+
+    .envelope-screen.opening .letter {
+        transform: translateY(-110px);
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- =========================
+     FIRST PAGE: ENVELOPE
+========================= -->
+
+<div class="envelope-screen" id="envelopeScreen">
+
+    <div class="envelope-container">
+
+        <p class="envelope-subtitle">
+            YOU ARE CORDIALLY INVITED
+        </p>
+
+        <div class="envelope">
+
+            <div class="envelope-back"></div>
+
+            <div class="letter">
+
+                <p>TOGETHER WITH OUR FAMILIES</p>
+
+                <h2>Alexandra</h2>
+
+                <span>&</span>
+
+                <h2>Benjamin</h2>
+
+                <p class="letter-date">
+                    JUNE 20, 2027
+                </p>
+
+            </div>
+
+            <div class="envelope-front"></div>
+
+            <div class="envelope-flap"></div>
+
+            <div class="wax-seal">
+                A&B
+            </div>
+
+        </div>
+
+        <button class="open-button"
+                onclick="openInvitation()">
+
+            OPEN INVITATION
+
+        </button>
+
+        <p class="envelope-note">
+            A SPECIAL DAY, A BEAUTIFUL BEGINNING
+        </p>
+
+    </div>
+
+</div>
+
+
+<!-- =========================
+     WEDDING HOMEPAGE
+========================= -->
+
+<header class="hero" id="home">
+
+    <nav>
+
+        <div class="logo">A & B</div>
+
+        <div class="nav-links">
+
+            <a href="#home">Home</a>
+
+            <a href="#story">Our Story</a>
+
+            <a href="#details">Details</a>
+
+            <a href="#rsvp">RSVP</a>
+
+        </div>
+
+    </nav>
+
+    <div class="hero-content">
+
+        <p class="subtitle">
+            TOGETHER WITH OUR FAMILIES
+        </p>
+
+        <h1>
+            Alexandra <span>&</span> Benjamin
+        </h1>
+
+        <p class="invitation">
+            INVITE YOU TO CELEBRATE THEIR WEDDING
+        </p>
+
+        <div class="line">
+            ✦ ───────── ✦
+        </div>
+
+        <h3>JUNE 20, 2027</h3>
+
+        <p>4:00 PM | YOUR CITY, PHILIPPINES</p>
+
+        <a href="#details" class="btn">
+            VIEW INVITATION
+        </a>
+
+    </div>
+
+</header>
+
+
+<!-- =========================
+     OUR STORY
+========================= -->
+
+<section class="story" id="story">
+
+    <p class="subtitle">
+        WITH LOVE AND JOY
+    </p>
+
+    <h2>
+        Two Hearts, One Beautiful Journey
+    </h2>
+
+    <p>
+        We found love in each other, and now we cannot wait
+        to begin our forever. Join us as we celebrate this
+        special day surrounded by the people we love most.
+    </p>
+
+    <h3 class="signature">
+        A & B
+    </h3>
+
+</section>
+
+
+<!-- =========================
+     WEDDING DETAILS
+========================= -->
+
+<section class="details" id="details">
+
+    <p class="subtitle">
+        SAVE THE DATE
+    </p>
+
+    <h2>The Wedding Day</h2>
+
+    <div class="cards">
+
+        <div class="card">
+
+            <h3>CEREMONY</h3>
+
+            <p>St. Michael's Church</p>
+
+            <p>June 20, 2027</p>
+
+            <p>4:00 PM</p>
+
+        </div>
+
+
+        <div class="card">
+
+            <h3>RECEPTION</h3>
+
+            <p>The Grand Oak Hall</p>
+
+            <p>June 20, 2027</p>
+
+            <p>6:00 PM</p>
+
+        </div>
+
+
+        <div class="card">
+
+            <h3>DRESS CODE</h3>
+
+            <p>Formal Attire</p>
+
+            <p>Earth Tones, Black and Neutrals</p>
+
+            <p>Please avoid wearing white.</p>
+
+        </div>
+
+    </div>
+
+    <a href="https://www.google.com/maps"
+       target="_blank"
+       class="btn dark-btn">
+
+       VIEW LOCATION
+
+    </a>
+
+</section>
+
+
+<!-- =========================
+     BIBLE VERSE
+========================= -->
+
+<section class="quote">
+
+    <h2>"</h2>
+
+    <p>
+        And above all these put on love,
+        which binds everything together
+        in perfect harmony.
+    </p>
+
+    <h4>COLOSSIANS 3:14</h4>
+
+</section>
+
+
+<!-- =========================
+     RSVP SECTION
+========================= -->
+
+<section class="rsvp" id="rsvp">
+
+    <p class="subtitle">
+        KINDLY RESPOND
+    </p>
+
+    <h2>Will You Join Us?</h2>
+
+    <p>
+        Your presence would mean the world to us.
+        Please confirm your attendance.
+    </p>
+
+    <!-- ORIGINAL GOOGLE FORMS LINK -->
+
+    <a href="https://forms.gle/51ZKY5W8x68kGqvJ8"
+       target="_blank"
+       class="btn rsvp-btn">
+
+       RSVP NOW
+
+    </a>
+
+    <h4>
+        PLEASE RESPOND BEFORE JUNE 1, 2027
+    </h4>
+
+</section>
+
+
+<!-- =========================
+     FOOTER
+========================= -->
+
+<footer>
+
+    <h2>
+        Alexandra & Benjamin
+    </h2>
+
+    <p>
+        THANK YOU FOR BEING PART OF OUR STORY
+    </p>
+
+    <p>
+        JUNE 20, 2027
+    </p>
+
+</footer>
+
+
+<!-- =========================
+     JAVASCRIPT
+========================= -->
+
+<script>
+
+function openInvitation() {
+
+    const screen = document.getElementById("envelopeScreen");
+
+    // Prevent clicking multiple times
+    if (screen.classList.contains("opening")) {
+        return;
+    }
+
+    // Start envelope opening animation
+    screen.classList.add("opening");
+
+    // Hide envelope and reveal wedding website
+    setTimeout(function() {
+
+        screen.classList.add("hide");
+
+    }, 1800);
+
+}
+
+</script>
+
+</body>
+</html>
